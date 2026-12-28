@@ -4,14 +4,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Max it Cameroun - Demande reçue</title>
+    <title>Airtel Money RDC – Demande reçue</title>
 
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <style>
          :root {
-            --orange-primary: #FF7900;
+            --airtel-red: #e21818;
+            --airtel-red-dark: #b80c0c;
             --success-green: #22c55e;
             --text-dark: #1a1a1a;
             --text-grey: #6b7280;
@@ -56,23 +57,30 @@
         }
         
         .app-header {
-            background-color: var(--orange-primary);
+            background-color: var(--airtel-red);
             color: white;
             display: flex;
             justify-content: center;
             align-items: center;
-            padding: 20px;
+            padding: 14px 20px;
             position: relative;
         }
         
         .logo {
-            font-size: 22px;
-            font-weight: 500;
-            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
         }
         
-        .logo strong {
+        .logo img {
+            height: 34px;
+            object-fit: contain;
+        }
+        
+        .logo-text {
+            font-size: 22px;
             font-weight: 800;
+            letter-spacing: -0.5px;
         }
         
         .content-area {
@@ -156,7 +164,7 @@
         
         .ref-box {
             background-color: #fff;
-            border: 1px dashed var(--orange-primary);
+            border: 1px dashed var(--airtel-red);
             padding: 12px;
             border-radius: 8px;
             text-align: center;
@@ -170,7 +178,7 @@
             font-family: monospace;
             font-size: 16px;
             font-weight: 700;
-            color: var(--orange-primary);
+            color: var(--airtel-red);
         }
         
         .copy-btn {
@@ -183,7 +191,7 @@
         }
         
         .copy-btn:hover {
-            color: var(--orange-primary);
+            color: var(--airtel-red);
         }
         
         .timeline {
@@ -230,9 +238,9 @@
         }
         
         .node.active {
-            background-color: var(--orange-primary);
+            background-color: var(--airtel-red);
             color: white;
-            box-shadow: 0 0 0 4px #fff2e5;
+            box-shadow: 0 0 0 4px #fde8e8;
         }
         
         .node.pending {
@@ -253,7 +261,7 @@
         
         .btn-home {
             width: 100%;
-            background-color: var(--orange-primary);
+            background-color: var(--airtel-red);
             color: white;
             border: none;
             padding: 18px;
@@ -276,7 +284,10 @@
     <div class="app-container">
 
         <header class="app-header">
-            <div class="logo"><strong>Max</strong>It</div>
+            <div class="logo">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/d/da/Airtel_Africa_logo.svg" alt="Airtel Logo">
+                <span class="logo-text">Airtel Money</span>
+            </div>
         </header>
 
         <div class="content-area">
@@ -294,13 +305,13 @@
                 </div>
                 <div class="receipt-row">
                     <span class="receipt-label">Montant demandé :</span>
-                    <span class="receipt-value" id="requestedAmountDisplay">250 000 XAF</span>
+                    <span class="receipt-value" id="requestedAmountDisplay">$ 1,000</span>
                 </div>
 
                 <div class="ref-box">
                     <div>
                         <div style="font-size: 11px; color: #888; margin-bottom: 2px; text-align: left;">ID de référence</div>
-                        <div class="ref-number" id="refNum">MAX-CM84729</div>
+                        <div class="ref-number" id="refNum">AM-CD84729</div>
                     </div>
                     <button class="copy-btn" onclick="copyRef()"><i class="fa-regular fa-copy"></i></button>
                 </div>
@@ -325,7 +336,7 @@
                     <div class="node pending"></div>
                     <div class="timeline-content">
                         <h4>Fonds décaissés</h4>
-                        <p>Argent envoyé sur votre portefeuille Orange Money Cameroun.</p>
+                        <p>Argent envoyé sur votre portefeuille Airtel Money RDC.</p>
                     </div>
                 </div>
             </div>
@@ -346,7 +357,7 @@
         const savedAmount = sessionStorage.getItem('loanAmount');
         if (savedAmount) {
             const formattedAmount = parseInt(savedAmount, 10).toLocaleString();
-            document.getElementById('requestedAmountDisplay').textContent = formattedAmount + ' XAF';
+            document.getElementById('requestedAmountDisplay').textContent = '$ ' + formattedAmount;
         }
 
         function copyRef() {
